@@ -1,0 +1,27 @@
+name: Java CI with Gradle
+
+on:
+  push:
+    branches: [ "main" ] # Запускать при пуше в main или master
+  pull_request:
+    branches: [ "main" ] # Запускать при пуше в PR к main/master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # Используем последнюю версию Ubuntu
+
+    steps:
+      - uses: actions/checkout@v3 # Шаг 1: Скачиваем код из репозитория
+      - name: Set up JDK 11 # Шаг 2: Настраиваем JDK 11 (или другую версию, если нужно)
+        uses: actions/setup-java@v3
+        with:
+          java-version: '11' # Указываем нужную версию Java
+          distribution: 'temurin' # Используем OpenJDK от Eclipse Temurin
+      - name: Grant execute permission for gradlew # Шаг 3: Даем права на исполнение Gradle Wrapper
+        run: chmod +x gradlew
+      - name: Build with Gradle # Шаг 4: Собираем проект с помощью Gradle
+        run: ./gradlew build
+    # Опционально: можно добавить запуск тестов
+    # - name: Run Tests
+    #   run: ./gradlew test
+
